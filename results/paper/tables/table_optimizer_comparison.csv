@@ -1,0 +1,9 @@
+dataset,model,gwo,pso,random,gwo_minus_random
+Bank Customer Churn,QSVC,0.483,0.483,0.485,-0.002
+Bank Customer Churn,VQC,0.485,0.483,0.472,0.013
+Bank Marketing,QSVC,0.29,0.292,0.291,-0.002
+Bank Marketing,VQC,0.276,0.266,0.289,-0.013
+HR Promotion,QSVC,0.275,0.27,0.274,0.001
+HR Promotion,VQC,0.259,0.252,0.248,0.011
+Loan Approval,QSVC,0.874,0.873,0.873,0.001
+Loan Approval,VQC,0.864,0.867,0.871,-0.007

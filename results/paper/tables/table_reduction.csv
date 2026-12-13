@@ -1,0 +1,7 @@
+,f1,f1,roc_auc,roc_auc
+reduction,LDA,PCA,LDA,PCA
+dataset,,,,
+Bank Customer Churn,0.47,0.384,0.741,0.641
+Bank Marketing,0.274,0.261,0.66,0.642
+HR Promotion,0.244,0.169,0.699,0.562
+Loan Approval,0.827,0.629,0.732,0.538

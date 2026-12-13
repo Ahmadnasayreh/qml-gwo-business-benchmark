@@ -1,0 +1,182 @@
+{
+  "group": "A",
+  "datasets": [
+    "Bank Customer Churn",
+    "Bank Marketing"
+  ],
+  "config_file": "configs/full.yaml",
+  "runner": "Jupyter Notebook_A",
+  "config": {
+    "n_outer_splits": 5,
+    "n_outer_repeats": 3,
+    "n_inner_splits": 3,
+    "gwo_n_wolves": 8,
+    "gwo_n_iterations": 12,
+    "gwo_a_initial": 2.0,
+    "gwo_patience": 4,
+    "gwo_tol": 0.0001,
+    "hpo_budget": 96,
+    "n_epochs": 30,
+    "batch_size": 32,
+    "learning_rate": 0.08,
+    "diff_method": "backprop",
+    "max_qubits": 6,
+    "pca_components": 4,
+    "lda_components": 1,
+    "balance_strategy": "undersample",
+    "max_train_samples": 1200,
+    "max_kernel_samples": 600,
+    "alpha": 0.05,
+    "n_bootstrap": 2000,
+    "master_seed": 20250917,
+    "results_dir": "results",
+    "figures_dir": "figures",
+    "n_jobs": -1
+  },
+  "run": {
+    "run_name": "full",
+    "data_root": "data",
+    "results_dir": "results/full",
+    "figures_dir": "figures/full",
+    "models": [
+      "LogReg",
+      "SVC",
+      "DecisionTree",
+      "RandomForest",
+      "MLP",
+      "XGBoost",
+      "VQC",
+      "QNN",
+      "QSVC",
+      "QDT"
+    ],
+    "reductions": [
+      [
+        "pca",
+        4
+      ],
+      [
+        "lda",
+        1
+      ]
+    ],
+    "optimizers": [
+      "default",
+      "gwo"
+    ],
+    "stages": [
+      "main",
+      "optimizers",
+      "ablation",
+      "barren",
+      "trajectories",
+      "shap"
+    ],
+    "optimizer_comparison": {
+      "models": [
+        "VQC",
+        "QSVC"
+      ],
+      "optimizers": [
+        "gwo",
+        "pso",
+        "random"
+      ],
+      "reduction": "lda"
+    },
+    "imbalance_ablation": {
+      "models": [
+        "VQC",
+        "QSVC",
+        "RandomForest"
+      ],
+      "strategies": [
+        "undersample",
+        "smote",
+        "none"
+      ]
+    },
+    "barren_plateau": {
+      "qubits": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "depths": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "n_samples": 200,
+      "feature_map": "zz",
+      "diff_method": "parameter-shift"
+    },
+    "trajectories": {
+      "n_layers": 3,
+      "n_per_class": 200,
+      "feature_map": "angle"
+    },
+    "shap": {
+      "model": "VQC",
+      "n_background": 40,
+      "n_explain": 80,
+      "n_coalitions": 300
+    }
+  },
+  "data_files": {
+    "bank_churn": "Bank Customer Churn Prediction/Bank Customer Churn Prediction.csv",
+    "bank_marketing": "bank-marketing-uci/bank.csv"
+  },
+  "environment": {
+    "python": "3.10.11",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_count": 28,
+    "git_commit": null,
+    "packages": {
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "sklearn": "1.7.2",
+      "pennylane": "0.42.3",
+      "pandas": "2.3.3",
+      "xgboost": "3.2.0",
+      "shap": "0.49.1",
+      "imblearn": "0.14.2",
+      "matplotlib": "3.10.9"
+    }
+  },
+  "code_version": "1.0.0",
+  "stages": [
+    "main",
+    "optimizers",
+    "ablation",
+    "barren",
+    "trajectories",
+    "shap"
+  ],
+  "files": [
+    "barren_plateau_fits.csv",
+    "barren_plateau_scan.csv",
+    "config_and_environment.json",
+    "folds_all.csv",
+    "folds_bank_churn.csv",
+    "folds_bank_marketing.csv",
+    "folds_imbalance_ablation.csv",
+    "folds_optimizer_comparison.csv",
+    "optimizer_trajectories.csv",
+    "optimizer_trajectories_A.csv",
+    "shap_importance_bank_churn.csv",
+    "shap_importance_bank_marketing.csv",
+    "splits_bank_churn.json",
+    "splits_bank_marketing.json",
+    "table_datasets.csv",
+    "table_gwo_settings.csv",
+    "table_optimizer_trajectories.csv",
+    "table_search_space.csv"
+  ]
+}

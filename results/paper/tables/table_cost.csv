@@ -1,0 +1,11 @@
+model,search_time_s,fit_time_s,family
+QNN,2077.13,10.43,quantum
+VQC,2014.52,9.34,quantum
+QSVC,1359.44,72.05,quantum
+RandomForest,51.86,0.52,classical
+MLP,31.96,0.26,classical
+XGBoost,18.93,0.41,classical
+QDT,5.91,0.12,quantum
+SVC,5.72,0.15,classical
+LogReg,3.23,0.05,classical
+DecisionTree,2.73,0.05,classical

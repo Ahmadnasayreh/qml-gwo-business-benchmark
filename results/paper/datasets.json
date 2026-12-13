@@ -1,0 +1,22 @@
+[
+ [
+  "A",
+  "bank_churn",
+  "Bank Customer Churn"
+ ],
+ [
+  "A",
+  "bank_marketing",
+  "Bank Marketing"
+ ],
+ [
+  "B",
+  "hr_promotion",
+  "HR Promotion"
+ ],
+ [
+  "B",
+  "loan_approval",
+  "Loan Approval"
+ ]
+]

@@ -1,0 +1,74 @@
+# Full protocol: the configuration behind every reported result.
+#
+#   python scripts/run_experiments.py --config configs/full.yaml
+#   python scripts/make_tables.py     --results results/full
+#   python scripts/make_paper_figures.py --results results/full \
+#          --figures figures/full --out paper_figures/full
+
+run_name: full
+data_root: data                 # see data/README.md for the four CSVs
+results_dir: results/full
+figures_dir: figures/full
+
+# A = banking, B = HR and loan
+groups:
+  A: [bank_churn, bank_marketing]
+  B: [hr_promotion, loan_approval]
+
+models: [LogReg, SVC, DecisionTree, RandomForest, MLP, XGBoost, VQC, QNN, QSVC, QDT]
+reductions: [[pca, 4], [lda, 1]]
+optimizers: [default, gwo]      # default = no search (paired baseline)
+
+stages: [main, optimizers, ablation, barren, trajectories, shap]
+
+optimizer_comparison:           # Table 10
+  models: [VQC, QSVC]
+  optimizers: [gwo, pso, random]   # gwo arm taken from the main grid
+  reduction: lda
+
+imbalance_ablation:             # Table 15
+  models: [VQC, QSVC, RandomForest]
+  strategies: [undersample, smote, none]   # undersample arm taken from the main grid
+
+barren_plateau:
+  qubits: [2, 3, 4, 5, 6, 7, 8]
+  depths: [1, 2, 4, 6]
+  n_samples: 200
+  feature_map: zz
+  diff_method: parameter-shift
+
+trajectories:
+  n_layers: 3
+  n_per_class: 200
+  feature_map: angle
+
+shap:
+  model: VQC
+  n_background: 40
+  n_explain: 80
+  n_coalitions: 300
+
+protocol:
+  n_outer_splits: 5
+  n_outer_repeats: 3
+  n_inner_splits: 3
+  gwo_n_wolves: 8
+  gwo_n_iterations: 12
+  gwo_a_initial: 2.0
+  gwo_patience: 4
+  gwo_tol: 1.0e-4
+  hpo_budget: 96
+  n_epochs: 30
+  batch_size: 32
+  learning_rate: 0.08
+  diff_method: backprop
+  max_qubits: 6
+  pca_components: 4
+  lda_components: 1
+  balance_strategy: undersample
+  max_train_samples: 1200
+  max_kernel_samples: 600
+  alpha: 0.05
+  n_bootstrap: 2000
+  master_seed: 20250917
+  n_jobs: -1

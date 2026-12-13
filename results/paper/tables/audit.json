@@ -1,0 +1,89 @@
+{
+  "results": "results/paper",
+  "n_fold_rows": 2400,
+  "n_failed_rows": 0,
+  "pairing": "OK: every configuration used identical outer test folds",
+  "auc_sanity": {
+    "SVC": {
+      "score_source": "decision_function",
+      "fold_auc_below_0.5": 7,
+      "n_folds": 240,
+      "auc_minus_balacc_mean": 0.0403
+    },
+    "QSVC": {
+      "score_source": "decision_function",
+      "fold_auc_below_0.5": 10,
+      "n_folds": 240,
+      "auc_minus_balacc_mean": 0.0416
+    }
+  },
+  "gwo_effect": {
+    "n_comparisons": 80,
+    "n_improved": 68,
+    "n_significant_improvements": 28,
+    "n_significant_degradations": 1,
+    "significant_degradations": [
+      {
+        "dataset": "Loan Approval",
+        "model": "DecisionTree",
+        "reduction": "PCA",
+        "delta": -0.0791,
+        "p_holm": 0.0282
+      }
+    ],
+    "quantum_share_of_significant_improvements": "6/28",
+    "n_significant_nadeau_bengio_holm": 8,
+    "nadeau_bengio_ratio": "n_test/n_train = 0.25 (conventional, 5-fold); Holm within dataset",
+    "n_significant_improvements_nadeau_bengio": 8,
+    "quantum_n_significant_improvements_nadeau_bengio": 1,
+    "n_significant_improvements_nadeau_bengio_observed_ratio": 5,
+    "top_rule": "Holm-significant (within dataset) improvements, sorted by mean delta F1, first 10"
+  },
+  "table10_gwo_arm_max_abs_diff_vs_main": 0.0,
+  "table10_n_significant": 0,
+  "gwo_search": {
+    "n_runs": 1200,
+    "stopped_early_frac": 0.8608,
+    "mean_evaluations": 58.98,
+    "mean_iterations": 7.89,
+    "iterative_gain_mean": 0.0126,
+    "iterative_gain_median": 0.0059,
+    "iterative_gain_zero_frac": 0.2225,
+    "iterative_gain_quantum": 0.0194,
+    "iterative_gain_classical": 0.0081
+  },
+  "friedman_shortlist": {
+    "Bank Customer Churn": {
+      "chi2": 2.95,
+      "p": 0.8151105572405638,
+      "k": 7,
+      "n": 15,
+      "CD": 2.326,
+      "within_CD_of_best": 7
+    },
+    "Bank Marketing": {
+      "chi2": 4.158,
+      "p": 0.6553440584560064,
+      "k": 7,
+      "n": 15,
+      "CD": 2.326,
+      "within_CD_of_best": 7
+    },
+    "HR Promotion": {
+      "chi2": 42.973,
+      "p": 1.1810960863894008e-07,
+      "k": 7,
+      "n": 15,
+      "CD": 2.326,
+      "within_CD_of_best": 2
+    },
+    "Loan Approval": {
+      "chi2": 23.488,
+      "p": 0.0006485280533879162,
+      "k": 7,
+      "n": 15,
+      "CD": 2.326,
+      "within_CD_of_best": 6
+    }
+  }
+}

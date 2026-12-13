@@ -1,0 +1,44 @@
+# Smoke test: synthetic data, CPU, a few minutes. Every stage and every model
+# runs end to end; the numbers carry no meaning.
+#
+#   python scripts/run_experiments.py --config configs/smoke.yaml
+#   python scripts/make_tables.py     --results results/smoke
+#   python scripts/make_paper_figures.py --results results/smoke \
+#          --figures figures/smoke --out paper_figures/smoke
+
+run_name: smoke
+synthetic: {n: 260, pos_rate: 0.3}    # no data download needed
+results_dir: results/smoke
+figures_dir: figures/smoke
+
+groups:
+  A: [synthetic_1, synthetic_2]
+  B: [synthetic_3, synthetic_4]
+
+models: [LogReg, SVC, DecisionTree, RandomForest, MLP, XGBoost, VQC, QNN, QSVC, QDT]
+reductions: [[pca, 4], [lda, 1]]
+optimizers: [default, gwo]
+
+stages: [main, optimizers, ablation, barren, trajectories, shap]
+
+optimizer_comparison: {models: [VQC, QSVC], optimizers: [gwo, pso, random], reduction: lda}
+imbalance_ablation:   {models: [VQC, QSVC, RandomForest], strategies: [undersample, smote, none]}
+barren_plateau:       {qubits: [2, 3, 4], depths: [1, 2], n_samples: 12, feature_map: zz, diff_method: parameter-shift}
+trajectories:         {n_layers: 2, n_per_class: 30, feature_map: angle}
+shap:                 {model: VQC, n_background: 8, n_explain: 10, n_coalitions: 40}
+
+protocol:
+  n_outer_splits: 3
+  n_outer_repeats: 1
+  n_inner_splits: 2
+  gwo_n_wolves: 3
+  gwo_n_iterations: 2
+  hpo_budget: 6
+  gwo_patience: 4
+  n_epochs: 2
+  batch_size: 32
+  max_train_samples: 120
+  max_kernel_samples: 60
+  n_bootstrap: 200
+  master_seed: 20250917
+  n_jobs: -1

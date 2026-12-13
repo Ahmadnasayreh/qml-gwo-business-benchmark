@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qmlgwo"
+version = "1.0.0"
+description = "Hybrid quantum-classical classification with Grey Wolf Optimizer hyper-parameter search"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+
+[tool.setuptools]
+packages = ["qmlgwo"]

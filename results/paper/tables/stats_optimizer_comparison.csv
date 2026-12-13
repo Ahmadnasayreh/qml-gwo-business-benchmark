@@ -1,0 +1,17 @@
+dataset,model,comparison,mean_diff,p_raw,cliffs_delta,folds_verified_identical,p_holm,significant
+Bank Customer Churn,QSVC,gwo vs pso,-0.0003,0.8904,-0.0133,True,1.0,False
+Bank Customer Churn,QSVC,gwo vs random,-0.0022,0.2769,-0.1111,True,1.0,False
+Bank Customer Churn,VQC,gwo vs pso,0.0017,0.2769,0.0844,True,1.0,False
+Bank Customer Churn,VQC,gwo vs random,0.0126,0.3894,0.12,True,1.0,False
+Bank Marketing,QSVC,gwo vs pso,-0.0021,0.2004,-0.0267,True,0.4917,False
+Bank Marketing,QSVC,gwo vs random,-0.0017,0.1639,-0.0356,True,0.4917,False
+Bank Marketing,VQC,gwo vs pso,0.0096,0.5614,0.1111,True,0.5614,False
+Bank Marketing,VQC,gwo vs random,-0.0132,0.0946,-0.2178,True,0.3784,False
+HR Promotion,QSVC,gwo vs pso,0.0042,0.4423,0.12,True,1.0,False
+HR Promotion,QSVC,gwo vs random,0.001,0.7547,0.0178,True,1.0,False
+HR Promotion,VQC,gwo vs pso,0.0072,0.804,0.1467,True,1.0,False
+HR Promotion,VQC,gwo vs random,0.0112,0.1354,0.2356,True,0.5415,False
+Loan Approval,QSVC,gwo vs pso,0.001,0.0838,0.0622,True,0.3352,False
+Loan Approval,QSVC,gwo vs random,0.0006,0.1575,0.0444,True,0.4726,False
+Loan Approval,VQC,gwo vs pso,-0.0027,0.7301,-0.0622,True,1.0,False
+Loan Approval,VQC,gwo vs random,-0.0072,0.7327,-0.1244,True,1.0,False
